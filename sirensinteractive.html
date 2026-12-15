@@ -41,13 +41,15 @@
     display: flex;
     justify-content: center;
     align-items: center;
-
-    position: relative;
+}
+        .video-glow {
+    width: 100%;
+    height: 100%;
 
     box-shadow:
-        0 0 10px 6px rgba(255, 255, 255, 0.55),
-        0 0 22px 12px rgba(255, 255, 255, 0.3),
-        0 0 35px 18px rgba(255, 255, 255, 0.12);
+        0 0 8px 3px rgba(255, 255, 255, 0.55),
+        0 0 18px 8px rgba(255, 255, 255, 0.3),
+        0 0 30px 12px rgba(255, 255, 255, 0.12);
 }
         video {
             width: 100%;
@@ -87,6 +89,7 @@
 <body>
 
     <div class="video-container">
+    <div class="video-glow">
         <video
             id="sirenVideo"
             autoplay
@@ -98,6 +101,7 @@
             Your browser does not support the video element.
         </video>
     </div>
+</div>
 
     <div id="soundMessage" class="sound-message">
         Click anywhere to turn on sound
