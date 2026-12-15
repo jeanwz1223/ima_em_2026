@@ -1,11 +1,10 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Sirens - Make A Wish</title>
+    <title>Siren</title>
 
     <style>
         * {
@@ -15,7 +14,7 @@
         html,
         body {
             width: 100%;
-            height: 100%;
+            min-height: 100%;
             margin: 0;
         }
 
@@ -24,49 +23,204 @@
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
+            background-attachment: fixed;
+
+            padding: 2cm;
+
+            font-family: Arial, sans-serif;
+
+            overflow-x: hidden;
+        }
+
+        /* =========================
+           VIDEO
+        ========================== */
+
+        .video-container {
+            width: 100%;
 
             display: flex;
             justify-content: center;
             align-items: center;
 
-            padding: 2cm;
-
-            overflow: hidden;
+            margin-bottom: 25px;
         }
 
-        .video-container {
-    width: 100%;
-    height: 100%;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
         .video-glow {
-    width: 100%;
-    height: 100%;
+            display: inline-block;
+            max-width: 100%;
+            max-height: 65vh;
 
-    box-shadow:
-        0 0 8px 3px rgba(255, 255, 255, 0.55),
-        0 0 18px 8px rgba(255, 255, 255, 0.3),
-        0 0 30px 12px rgba(255, 255, 255, 0.12);
-}
-        video {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            display: block;
+            box-shadow:
+                0 0 8px 3px rgba(255, 255, 255, 0.55),
+                0 0 18px 8px rgba(255, 255, 255, 0.30),
+                0 0 30px 12px rgba(255, 255, 255, 0.12);
         }
+
+        video {
+            display: block;
+
+            max-width: 100%;
+            max-height: 65vh;
+
+            width: auto;
+            height: auto;
+        }
+
+        /* =========================
+           WISH AREA
+        ========================== */
+
+        .wish-section {
+            width: 100%;
+            max-width: 100%;
+            margin: 0 auto;
+        }
+
+        .wish-row {
+            width: 100%;
+
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            padding: 10px 12px;
+
+            color: #000000;
+            font-family: Arial, sans-serif;
+            font-style: italic;
+            font-size: 18px;
+
+            background: rgba(255, 255, 255, 0.08);
+
+            border: 1px solid rgba(255, 255, 255, 0.45);
+
+            box-shadow:
+                0 0 7px rgba(255, 255, 255, 0.65),
+                0 0 16px rgba(255, 255, 255, 0.35),
+                0 0 25px rgba(255, 255, 255, 0.15);
+        }
+
+        .wish-label {
+            white-space: nowrap;
+        }
+
+        #wishInput {
+            flex: 1;
+
+            min-width: 0;
+
+            padding: 7px 10px;
+
+            border: 1px solid rgba(255, 255, 255, 0.75);
+
+            background: rgba(255, 255, 255, 0.15);
+
+            color: #000000;
+
+            font-family: Arial, sans-serif;
+            font-size: 18px;
+            font-style: italic;
+
+            outline: none;
+
+            box-shadow:
+                0 0 6px rgba(255, 255, 255, 0.55),
+                0 0 14px rgba(255, 255, 255, 0.25);
+        }
+
+        #wishInput:focus {
+            box-shadow:
+                0 0 8px rgba(255, 255, 255, 0.75),
+                0 0 18px rgba(255, 255, 255, 0.4);
+        }
+
+        /* =========================
+           USER INPUT OUTPUT
+        ========================== */
+
+        .wish-output {
+            width: 100%;
+
+            min-height: 30px;
+
+            margin-top: 14px;
+
+            padding: 10px 12px;
+
+            color: #000000;
+
+            font-family: Arial, sans-serif;
+            font-size: 18px;
+            font-style: italic;
+
+            text-align: right;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+
+            background: rgba(255, 255, 255, 0.06);
+
+            border: 1px solid rgba(255, 255, 255, 0.35);
+
+            box-shadow:
+                0 0 7px rgba(255, 255, 255, 0.55),
+                0 0 16px rgba(255, 255, 255, 0.28),
+                0 0 25px rgba(255, 255, 255, 0.12);
+        }
+
+        /* =========================
+           EXAMPLES
+        ========================== */
+
+        .examples {
+            width: 100%;
+
+            margin-top: 14px;
+
+            padding: 12px;
+
+            color: #000000;
+
+            font-family: Arial, sans-serif;
+            font-size: 18px;
+            font-style: italic;
+
+            line-height: 1.45;
+
+            background: rgba(255, 255, 255, 0.06);
+
+            border: 1px solid rgba(255, 255, 255, 0.35);
+
+            box-shadow:
+                0 0 7px rgba(255, 255, 255, 0.55),
+                0 0 16px rgba(255, 255, 255, 0.28),
+                0 0 25px rgba(255, 255, 255, 0.12);
+        }
+
+        .examples p {
+            margin: 0 0 12px 0;
+        }
+
+        .examples p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* =========================
+           SOUND MESSAGE
+        ========================== */
 
         .sound-message {
             position: fixed;
+
             left: 50%;
             bottom: 25px;
+
             transform: translateX(-50%);
 
             padding: 10px 18px;
 
             background: rgba(0, 0, 0, 0.65);
+
             color: white;
 
             font-family: Arial, sans-serif;
@@ -88,30 +242,138 @@
 
 <body>
 
+    <!-- VIDEO -->
     <div class="video-container">
-    <div class="video-glow">
-        <video
-            id="sirenVideo"
-            autoplay
-            loop
-            muted
-            playsinline
-        >
-            <source src="siren.mp4" type="video/mp4">
-            Your browser does not support the video element.
-        </video>
-    </div>
-</div>
 
+        <div class="video-glow">
+
+            <video
+                id="sirenVideo"
+                autoplay
+                loop
+                muted
+                playsinline
+            >
+                <source src="siren.mp4" type="video/mp4">
+                Your browser does not support the video element.
+            </video>
+
+        </div>
+
+    </div>
+
+
+    <!-- WISH SECTION -->
+    <div class="wish-section">
+
+        <!-- MAKE A WISH + INPUT -->
+        <div class="wish-row">
+
+            <span class="wish-label">
+                Make A Wish:
+            </span>
+
+            <input
+                type="text"
+                id="wishInput"
+                autocomplete="off"
+                spellcheck="false"
+            >
+
+        </div>
+
+
+        <!-- USER INPUT APPEARS HERE -->
+        <div
+            id="wishOutput"
+            class="wish-output"
+        ></div>
+
+
+        <!-- EXAMPLES -->
+        <div class="examples">
+
+            <p>Examples:</p>
+
+            <p>
+                I am rich.<br>
+                I am powerful.<br>
+                I am successful.
+            </p>
+
+            <p>or</p>
+
+            <p>
+                I am in full control of my time and energy.<br>
+                I have a healthy diet.<br>
+                I have a healthy sleeping schedule.<br>
+                I am in a healthy relationship.<br>
+                I am loved.<br>
+                I am safe.
+            </p>
+
+            <p>or</p>
+
+            <p>
+                I am invited to important occasions.<br>
+                I am put in designers.<br>
+                My talents are maximized by what I do.<br>
+                My talents are celebrated.<br>
+                My appearance is celebrated.<br>
+                My art is celebrated.<br>
+                People know my name.<br>
+                Everybody knows what I do.
+            </p>
+
+            <p>or</p>
+
+            <p>
+                I am skinny.<br>
+                I have big, dolly eyes.<br>
+                I have a small nose.<br>
+                I have the most smooth skin.<br>
+                I have hollow cheeks.
+            </p>
+
+            <p>or</p>
+
+            <p>
+                I am attractive.<br>
+                I am charismatic.<br>
+                My crush is head over heels for me.
+            </p>
+
+            <p>or</p>
+
+            <p>
+                My family is healthy and happy.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- SOUND MESSAGE -->
     <div id="soundMessage" class="sound-message">
         Click anywhere to turn on sound
     </div>
+
 
     <script>
         const video = document.getElementById("sirenVideo");
         const message = document.getElementById("soundMessage");
 
+        const wishInput = document.getElementById("wishInput");
+        const wishOutput = document.getElementById("wishOutput");
+
+
+        /* =========================
+           VIDEO SOUND
+        ========================== */
+
         function enableSound() {
+
             video.muted = false;
             video.volume = 1.0;
 
@@ -126,16 +388,27 @@
             document.removeEventListener("touchstart", enableSound);
         }
 
+
         document.addEventListener("click", enableSound);
         document.addEventListener("keydown", enableSound);
         document.addEventListener("touchstart", enableSound);
 
+
         video.play().catch(() => {
             // Browser blocked autoplay.
-            // The user can click to start the video with sound.
+        });
+
+
+        /* =========================
+           WISH INPUT
+        ========================== */
+
+        wishInput.addEventListener("input", function () {
+
+            wishOutput.textContent = wishInput.value;
+
         });
     </script>
 
 </body>
 </html>
-```
